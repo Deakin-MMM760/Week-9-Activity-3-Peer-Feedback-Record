@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMM760 | Peer Feedback Record (Week 9)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6f8;
+    color: #22313a;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 48px 20px;
+  }
+  header {
+    background: #00635e;
+    color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 14px 14px 0 0;
+    margin-top: 0;
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  header .subtitle {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 0.95rem;
+  }
+  .intro-card {
+    background: #ffffff;
+    padding: 20px 24px;
+    border-left: 4px solid #F76919;
+    border-radius: 0;
+  }
+  .intro-card p { margin: 0 0 10px 0; font-size: 0.95rem; }
+  .intro-card p:last-child { margin-bottom: 0; }
+  .intro-card strong { color: #00635e; }
+
+  .section {
+    background: #ffffff;
+    padding: 22px 24px;
+    border-bottom: 1px solid #e1e1e1;
+  }
+  .section:last-of-type { border-radius: 0 0 14px 14px; border-bottom: none; }
+  .section h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #00635e;
+  }
+  .section .section-intro {
+    margin: 0 0 16px 0;
+    font-size: 0.9rem;
+    color: #5f6f78;
+  }
+
+  .field-label {
+    display: block;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    font-size: 0.9rem;
+    color: #344047;
+  }
+  .field-note {
+    margin: 4px 0 8px 0;
+    font-size: 0.82rem;
+    color: #5f6f78;
+    font-style: italic;
+  }
+  input[type="text"], input[type="date"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c9d7dc;
+    border-radius: 8px;
+    font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: #22313a;
+  }
+  input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
+    outline: 2px solid #00635e;
+    outline-offset: 1px;
+    border-color: #00635e;
+  }
+  textarea {
+    min-height: 70px;
+    resize: vertical;
+  }
+  textarea.compact {
+    min-height: 56px;
+  }
+  textarea.tall {
+    min-height: 100px;
+  }
+
+  .two-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 720px) {
+    .two-grid, .three-grid { grid-template-columns: 1fr; }
+  }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .feedback-block {
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #f9fbfc;
+  }
+  .feedback-block h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+    color: #00635e;
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 24px 0 8px 0;
+    justify-content: center;
+  }
+  .btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: #00635e;
+    color: #ffffff;
+  }
+  .btn-primary:hover { background: #004d49; }
+  .btn-secondary {
+    background: #ffffff;
+    color: #00635e;
+    border: 2px solid #00635e;
+  }
+  .btn-secondary:hover { background: #f0f8f7; }
+  .btn-tertiary {
+    background: #ffffff;
+    color: #5f6f78;
+    border: 2px solid #c9d7dc;
+  }
+  .btn-tertiary:hover { background: #f4f6f8; }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: #5f6f78;
+  }
+  .attribution {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: #8a98a0;
+  }
+  .save-status {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #1b5e20;
+    min-height: 1.2em;
+  }
+  .reminder-box {
+    background: #fff3e0;
+    border-left: 4px solid #F76919;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+  }
+  .reminder-box strong { color: #7a3800; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Peer Feedback Record</h1>
+    <p class="subtitle">MMM760 Small Business Management — Week 9 (or Week 10) seminar</p>
+  </header>
+
+  <div class="intro-card">
+    <p><strong>This document has two purposes.</strong> First, it gives structure to the peer preparation review at the start of your seminar — so the feedback you give and receive is specific, useful, and grounded in real observation rather than vague encouragement. Second, it is the evidence required for your Assessment 3 memo appendix. <strong>Without a completed Peer Feedback Record from Week 9 or Week 10 in your appendix, the Critical Reflection criterion of Assessment 3 cannot reach Pass standard.</strong></p>
+    <p><strong>How to use it.</strong> The receiving student fills in this record during the seminar peer review, while their partner provides verbal feedback. Be honest. Capture the specifics. The detail you record now is what will let you write a credible reflection in Section 3 of your Assessment 3 memo six weeks from now.</p>
+    <p><strong>What to do with it.</strong> Complete during the seminar, then export to Word. Save the file safely. Paste or attach it to the appendix of your Assessment 3 memo.</p>
+  </div>
+
+  <div class="section">
+    <h2>1. Session details</h2>
+    <p class="section-intro">Basic information so the marker can verify the feedback is from a real seminar session.</p>
+    <div class="two-grid">
+      <div class="field">
+        <label class="field-label" for="weekRecorded">Week recorded</label>
+        <p class="field-note">Choose the seminar week this feedback is from.</p>
+        <input type="text" id="weekRecorded" placeholder="e.g. Week 9 — 7 May 2026">
+      </div>
+      <div class="field">
+        <label class="field-label" for="dateRecorded">Date</label>
+        <input type="date" id="dateRecorded">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. About you (the student receiving feedback)</h2>
+    <p class="section-intro">Your details. This document goes into your own Assessment 3 memo appendix.</p>
+    <div class="two-grid">
+      <div class="field">
+        <label class="field-label" for="receivingName">Your name</label>
+        <input type="text" id="receivingName" placeholder="Full name">
+      </div>
+      <div class="field">
+        <label class="field-label" for="receivingId">Your student ID</label>
+        <input type="text" id="receivingId" placeholder="e.g. s12345678">
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label" for="practiceBusiness">Your practice business</label>
+      <p class="field-note">One line — what is the business and where is it based? (e.g. "Mobile dog grooming service in Geelong" or "Family-run café in Northcote planning a second location")</p>
+      <input type="text" id="practiceBusiness" placeholder="A short description of your practice business">
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Your peer reviewer</h2>
+    <p class="section-intro">The student who gave you feedback. Their initials at the bottom of this form are evidence that the feedback exchange actually happened.</p>
+    <div class="field">
+      <label class="field-label" for="reviewerName">Reviewer's name</label>
+      <input type="text" id="reviewerName" placeholder="Full name of the partner who gave you feedback">
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. What was reviewed</h2>
+    <p class="section-intro">Briefly describe what your reviewer was looking at. The Week 9 review is built around your KPI dashboard draft. Week 10 may review a different artefact.</p>
+    <div class="field">
+      <label class="field-label" for="whatReviewed">Artefact reviewed</label>
+      <p class="field-note">e.g. "Week 9 — KPI dashboard draft for my mobile dog grooming business with five metrics chosen and rationale per metric" or "Week 10 — cultural competency self-assessment for engagement with First Nations clients"</p>
+      <textarea id="whatReviewed" class="compact" placeholder="What did your partner review?"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>5. Specific feedback received</h2>
+    <p class="section-intro">Capture three to five specific pieces of feedback in your reviewer's own words as best you can. Vague feedback like "good work" is not useful — push for specifics. If your reviewer says something general, ask "what specifically?" and write down the answer. <strong>This section is the heart of the record.</strong> Write enough that you will remember the exchange six weeks from now when you draft your Assessment 3 memo.</p>
+
+    <div class="feedback-block">
+      <h3>Feedback point 1</h3>
+      <textarea id="feedback1" class="tall" placeholder="What did your reviewer specifically say? Capture in their words where you can."></textarea>
+    </div>
+
+    <div class="feedback-block">
+      <h3>Feedback point 2</h3>
+      <textarea id="feedback2" class="tall" placeholder="What did your reviewer specifically say?"></textarea>
+    </div>
+
+    <div class="feedback-block">
+      <h3>Feedback point 3</h3>
+      <textarea id="feedback3" class="tall" placeholder="What did your reviewer specifically say?"></textarea>
+    </div>
+
+    <div class="feedback-block">
+      <h3>Feedback point 4 (optional)</h3>
+      <textarea id="feedback4" class="tall" placeholder="If a fourth specific point came up, capture it here."></textarea>
+    </div>
+
+    <div class="feedback-block">
+      <h3>Feedback point 5 (optional)</h3>
+      <textarea id="feedback5" class="tall" placeholder="If a fifth specific point came up, capture it here."></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>6. Your honest reaction at the time</h2>
+    <p class="section-intro">This is the part most students skip — and the part that makes a credible Assessment 3 reflection possible. How did the feedback land? Were any points uncomfortable, surprising, validating, frustrating? Be specific and honest. Generic responses ("it was helpful, I appreciated the feedback") will not give you anything to work with later.</p>
+    <div class="field">
+      <label class="field-label" for="honestReaction">Your reaction in your own words</label>
+      <p class="field-note">A few sentences. Honest. Specific. This is private to you and your eventual marker — it is not shared with your reviewer.</p>
+      <textarea id="honestReaction" class="tall" placeholder="What did the feedback feel like in the moment? What pushed back against your thinking? What made sense immediately, and what took time to sit with?"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>7. What you will change or reconsider</h2>
+    <p class="section-intro">Based on the feedback, what are you going to do differently — to the artefact reviewed, your practice business approach, or your thinking about the assessment? Or, equally legitimate, what feedback are you going to <em>not</em> act on, and why? Both responses are valid; both are reflective.</p>
+    <div class="field">
+      <label class="field-label" for="willChange">Your decisions</label>
+      <p class="field-note">A few sentences. Specific actions or reasoned decisions to leave something as-is. Not generic intent.</p>
+      <textarea id="willChange" class="tall" placeholder="What will you change? What have you decided not to change, and why? What action will you take this week?"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>8. Reviewer sign-off</h2>
+    <p class="section-intro">Your reviewer adds their initials below. This confirms the feedback exchange took place — it does not certify the accuracy of what you have recorded.</p>
+    <div class="two-grid">
+      <div class="field">
+        <label class="field-label" for="reviewerInitials">Reviewer's initials</label>
+        <input type="text" id="reviewerInitials" placeholder="e.g. JT" maxlength="6">
+      </div>
+      <div class="field">
+        <label class="field-label" for="signOffDate">Date</label>
+        <input type="date" id="signOffDate">
+      </div>
+    </div>
+  </div>
+
+  <div class="reminder-box" style="margin-top: 24px;">
+    <strong>Before you close this tab:</strong> click <em>Export to Word</em> and save the file. Name it clearly (e.g. <em>MMM760_Week9_PeerFeedback_Surname_StudentID.docx</em>). You will need this file for your Assessment 3 memo appendix. There is no automatic save — once you close this tab, your entries are gone.
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" onclick="exportToWord()">
+      Export to Word (.docx)
+    </button>
+    <button type="button" class="btn btn-secondary" onclick="window.print()">
+      Print
+    </button>
+    <button type="button" class="btn btn-tertiary" onclick="clearForm()">
+      Clear all
+    </button>
+  </div>
+
+  <div class="save-status" id="saveStatus"></div>
+
+  <p class="footer-note">MMM760 Small Business Management — Trimester 1, 2026 — Deakin University</p>
+  <p class="attribution">Banner styling: Adobe Stock standard licence.</p>
+</div>
+
+<script>
+function getValue(id) {
+  const el = document.getElementById(id);
+  if (!el) return '';
+  return (el.value || '').trim();
+}
+
+function escapeXml(unsafe) {
+  if (!unsafe) return '';
+  return unsafe.replace(/[<>&'"]/g, function (c) {
+    switch (c) {
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '&': return '&amp;';
+      case '\'': return '&apos;';
+      case '"': return '&quot;';
+    }
+  });
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return dateStr;
+  const day = d.getDate();
+  const month = d.toLocaleString('en-AU', { month: 'long' });
+  const year = d.getFullYear();
+  return day + ' ' + month + ' ' + year;
+}
+
+function exportToWord() {
+  const data = {
+    week: getValue('weekRecorded') || '[not specified]',
+    date: formatDate(getValue('dateRecorded')) || '[not specified]',
+    receivingName: getValue('receivingName') || '[not specified]',
+    receivingId: getValue('receivingId') || '[not specified]',
+    practiceBusiness: getValue('practiceBusiness') || '[not specified]',
+    reviewerName: getValue('reviewerName') || '[not specified]',
+    whatReviewed: getValue('whatReviewed') || '[not specified]',
+    feedback1: getValue('feedback1'),
+    feedback2: getValue('feedback2'),
+    feedback3: getValue('feedback3'),
+    feedback4: getValue('feedback4'),
+    feedback5: getValue('feedback5'),
+    honestReaction: getValue('honestReaction') || '[not specified]',
+    willChange: getValue('willChange') || '[not specified]',
+    reviewerInitials: getValue('reviewerInitials') || '[not specified]',
+    signOffDate: formatDate(getValue('signOffDate')) || '[not specified]'
+  };
+
+  const feedbackPoints = [data.feedback1, data.feedback2, data.feedback3, data.feedback4, data.feedback5]
+    .filter(p => p && p.length > 0);
+
+  const feedbackHtml = feedbackPoints.length > 0
+    ? feedbackPoints.map((p, i) => '<p style="margin: 8pt 0 4pt 0;"><b>Feedback point ' + (i + 1) + ':</b></p><p style="margin: 0 0 8pt 0;">' + escapeXml(p).replace(/\n/g, '<br>') + '</p>').join('')
+    : '<p>[no feedback recorded]</p>';
+
+  const html = '<!DOCTYPE html><html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><title>Peer Feedback Record</title>' +
+    '<style>' +
+    'body { font-family: Calibri, sans-serif; font-size: 11pt; color: #22313a; }' +
+    'h1 { color: #00635e; font-size: 18pt; border-bottom: 2pt solid #00635e; padding-bottom: 4pt; }' +
+    'h2 { color: #00635e; font-size: 13pt; margin-top: 18pt; margin-bottom: 6pt; }' +
+    'p { margin: 4pt 0; }' +
+    '.label { font-weight: bold; color: #344047; }' +
+    '.field-block { margin-bottom: 10pt; }' +
+    '.section-block { margin-bottom: 18pt; }' +
+    '.intro { background: #f4f6f8; padding: 10pt; border-left: 3pt solid #F76919; margin-bottom: 18pt; }' +
+    '</style>' +
+    '</head><body>' +
+    '<h1>MMM760 Peer Feedback Record</h1>' +
+    '<div class="intro"><p>This Peer Feedback Record was completed during the Week ' + escapeXml(data.week) + ' seminar. It is submitted as evidence in the appendix of the student\'s Assessment 3 memo. The Critical Reflection criterion of Assessment 3 cannot reach Pass standard without a completed Week 9 or Week 10 Peer Feedback Record in the appendix.</p></div>' +
+
+    '<div class="section-block"><h2>1. Session details</h2>' +
+    '<p><span class="label">Week recorded:</span> ' + escapeXml(data.week) + '</p>' +
+    '<p><span class="label">Date:</span> ' + escapeXml(data.date) + '</p></div>' +
+
+    '<div class="section-block"><h2>2. Student receiving feedback</h2>' +
+    '<p><span class="label">Name:</span> ' + escapeXml(data.receivingName) + '</p>' +
+    '<p><span class="label">Student ID:</span> ' + escapeXml(data.receivingId) + '</p>' +
+    '<p><span class="label">Practice business:</span> ' + escapeXml(data.practiceBusiness) + '</p></div>' +
+
+    '<div class="section-block"><h2>3. Peer reviewer</h2>' +
+    '<p><span class="label">Reviewer\'s name:</span> ' + escapeXml(data.reviewerName) + '</p></div>' +
+
+    '<div class="section-block"><h2>4. What was reviewed</h2>' +
+    '<p>' + escapeXml(data.whatReviewed).replace(/\n/g, '<br>') + '</p></div>' +
+
+    '<div class="section-block"><h2>5. Specific feedback received</h2>' +
+    feedbackHtml + '</div>' +
+
+    '<div class="section-block"><h2>6. Receiving student\'s honest reaction at the time</h2>' +
+    '<p>' + escapeXml(data.honestReaction).replace(/\n/g, '<br>') + '</p></div>' +
+
+    '<div class="section-block"><h2>7. What the student will change or reconsider</h2>' +
+    '<p>' + escapeXml(data.willChange).replace(/\n/g, '<br>') + '</p></div>' +
+
+    '<div class="section-block"><h2>8. Reviewer sign-off</h2>' +
+    '<p><span class="label">Reviewer\'s initials:</span> ' + escapeXml(data.reviewerInitials) + '</p>' +
+    '<p><span class="label">Date:</span> ' + escapeXml(data.signOffDate) + '</p></div>' +
+
+    '<p style="margin-top: 24pt; font-size: 9pt; color: #5f6f78;">MMM760 Small Business Management — Trimester 1, 2026 — Deakin University</p>' +
+    '</body></html>';
+
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  const surname = (data.receivingName.split(' ').pop() || 'Surname').replace(/[^a-zA-Z]/g, '');
+  const id = (data.receivingId || 'StudentID').replace(/[^a-zA-Z0-9]/g, '');
+  const week = data.week.toLowerCase().includes('10') ? 'Week10' : 'Week9';
+  const filename = 'MMM760_' + week + '_PeerFeedback_' + surname + '_' + id + '.doc';
+
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  document.getElementById('saveStatus').textContent = 'Exported as ' + filename;
+  setTimeout(function () {
+    document.getElementById('saveStatus').textContent = '';
+  }, 5000);
+}
+
+function clearForm() {
+  if (!confirm('Clear all entries? This cannot be undone.')) return;
+  const inputs = document.querySelectorAll('input, textarea');
+  inputs.forEach(function (i) { i.value = ''; });
+  document.getElementById('saveStatus').textContent = 'Form cleared.';
+  setTimeout(function () {
+    document.getElementById('saveStatus').textContent = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
